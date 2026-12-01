@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bíblia Contada – Materiais gratuitos para crianças</title>
+<meta name="description" content="Histórias em quadrinhos para colorir e jogos bíblicos para crianças. Baixe grátis em PDF e imprima em casa, na escola ou na igreja.">
+<meta property="og:title" content="Bíblia Contada – Materiais gratuitos para crianças">
+<meta property="og:description" content="Quadrinhos para colorir e jogos bíblicos em PDF. Baixe grátis!">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2b47;
+    --navy-2:#223657;
+    --cream:#fff6d9;
+    --cream-2:#fdeab5;
+    --gold:#e9c97a;
+    --orange:#f26a1b;
+    --orange-dark:#d85a10;
+    --ink:#2a2a35;
+    --green:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--navy);
+    line-height:1.55;
+    font-size:17px;
+  }
+  /* céu estrelado */
+  .sky{
+    position:relative;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,.9) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 80% 12%, rgba(255,255,255,.8) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 60% 35%, rgba(233,201,122,.9) 0 2px, transparent 2.5px),
+      radial-gradient(circle at 30% 60%, rgba(255,255,255,.7) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 90% 70%, rgba(255,255,255,.8) 0 1.5px, transparent 2px),
+      radial-gradient(circle at 8% 85%, rgba(233,201,122,.9) 0 2px, transparent 2.5px),
+      linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+    padding:48px 20px 56px;
+    overflow:hidden;
+  }
+  .moon{position:absolute;top:22px;left:18px;font-size:34px;opacity:.9}
+  .star{position:absolute;color:var(--gold);opacity:.85}
+  .s1{top:70px;right:24px;font-size:22px}
+  .s2{top:210px;left:14px;font-size:16px}
+  .s3{bottom:30px;right:30px;font-size:18px}
+
+  .wrap{max-width:900px;margin:0 auto;position:relative}
+
+  header{text-align:center;color:var(--cream)}
+  .ribbon{
+    display:inline-block;
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    letter-spacing:.12em;
+    font-size:.85rem;
+    padding:8px 28px;
+    border-radius:6px;
+    box-shadow:0 4px 0 var(--gold);
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  h1{
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.4rem,9vw,4.2rem);
+    line-height:1.05;
+    color:var(--cream);
+    margin-bottom:14px;
+  }
+  .sub{
+    font-size:clamp(1.05rem,3.6vw,1.35rem);
+    color:var(--cream-2);
+    max-width:560px;
+    margin:0 auto 10px;
+  }
+  .for{
+    display:inline-block;
+    margin-top:8px;
+    background:rgba(255,246,217,.12);
+    border:1px solid rgba(255,246,217,.3);
+    color:var(--cream);
+    border-radius:999px;
+    padding:6px 16px;
+    font-size:.95rem;
+    font-weight:700;
+  }
+
+  /* cards */
+  .cards{
+    display:grid;
+    gap:22px;
+    margin-top:36px;
+    grid-template-columns:1fr;
+  }
+  @media(min-width:720px){ .cards{grid-template-columns:1fr 1fr} }
+  .card{
+    background:var(--cream);
+    border-radius:20px;
+    padding:26px 22px 24px;
+    text-align:center;
+    box-shadow:0 10px 0 rgba(0,0,0,.18);
+    display:flex;
+    flex-direction:column;
+  }
+  .cover{
+    width:100%;
+    max-width:260px;
+    aspect-ratio:3/4;
+    margin:0 auto 18px;
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 6px 14px rgba(27,43,71,.28);
+    overflow:hidden;
+  }
+  .cover img{width:100%;height:100%;object-fit:cover}
+  .card h2{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.45rem;
+    color:var(--navy);
+    line-height:1.2;
+    margin-bottom:10px;
+  }
+  .card p{font-size:1.05rem;margin-bottom:12px}
+  .tip{
+    font-size:.92rem !important;
+    color:#6a5a2a;
+    margin-bottom:20px !important;
+  }
+  .btn{
+    display:block;
+    width:100%;
+    margin-top:auto;
+    text-decoration:none;
+    background:var(--orange);
+    color:#fff;
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:1.2rem;
+    padding:16px 20px;
+    border-radius:14px;
+    box-shadow:0 5px 0 var(--orange-dark);
+    transition:transform .1s, box-shadow .1s;
+    border:0;
+    cursor:pointer;
+  }
+  .btn:hover{background:#ff7a2e}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--orange-dark)}
+
+  /* seções claras */
+  .light{background:var(--cream);padding:44px 20px}
+  .light h3{
+    font-family:'Fredoka',sans-serif;
+    color:var(--navy);
+    font-size:1.6rem;
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .light .lead{text-align:center;max-width:520px;margin:0 auto 22px}
+
+  /* compartilhar */
+  .share{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .sbtn{
+    display:inline-flex;align-items:center;gap:8px;
+    text-decoration:none;
+    font-weight:800;
+    font-size:1.05rem;
+    padding:14px 22px;
+    border-radius:999px;
+    border:0;
+    cursor:pointer;
+    color:#fff;
+    font-family:'Nunito',sans-serif;
+  }
+  .wa{background:var(--green);color:#063b1a}
+  .ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}
+  .cp{background:var(--navy)}
+  .msg{text-align:center;margin-top:12px;font-weight:700;color:var(--navy);min-height:1.5em}
+
+  /* newsletter */
+  .news{background:var(--cream-2);padding:44px 20px}
+  .news h3{font-family:'Fredoka',sans-serif;color:var(--navy);text-align:center;font-size:1.5rem;margin-bottom:6px}
+  .news p.lead{text-align:center;max-width:520px;margin:0 auto 18px}
+  form{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  input[type=email]{
+    font-size:1.05rem;
+    padding:15px 16px;
+    border-radius:12px;
+    border:2px solid #d9bd6a;
+    font-family:inherit;
+    background:#fff;
+  }
+  input[type=email]:focus{outline:3px solid var(--orange);border-color:var(--orange)}
+  form .btn{margin-top:0}
+  .small{text-align:center;font-size:.88rem;color:#6a5a2a;margin-top:10px}
+
+  footer{
+    background:var(--navy);
+    color:var(--cream-2);
+    text-align:center;
+    padding:28px 20px 36px;
+    font-size:.95rem;
+  }
+  footer small{display:block;margin-top:6px;opacity:.7}
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <span class="moon">🌙</span>
+  <span class="star s1">✦</span>
+  <span class="star s2">★</span>
+  <span class="star s3">✦</span>
+
+  <div class="wrap">
+    <header>
+      <span class="ribbon">Material gratuito</span>
+      <h1>Bíblia Contada</h1>
+      <p class="sub">Histórias em quadrinhos e atividades bíblicas para crianças</p>
+      <span class="for">👨‍👩‍👧 Para pais e professores</span>
+    </header>
+
+    <section class="cards">
+      <!-- CARD 1 -->
+      <article class="card">
+        <div class="cover"><img src="img/capa-quadrinhos.jpg" alt="Capa do PDF Histórias em Quadrinhos para Colorir" width="896" height="1200" loading="lazy"></div>
+        <h2>Histórias em Quadrinhos para Colorir</h2>
+        <p>Conheça as histórias da Bíblia de um jeito divertido e depois pinte cada página.</p>
+        <p class="tip">🖨️ Imprima em folha A4 comum.</p>
+        <a class="btn" href="pdfs/historias-em-quadrinhos.pdf" download>⬇ Baixar grátis (PDF)</a>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card">
+        <div class="cover"><img src="img/capa-jogos.jpg" alt="Capa do PDF Jogos e Atividades Bíblicas" width="864" height="1157" loading="lazy"></div>
+        <h2>Jogos e Atividades Bíblicas</h2>
+        <p>Labirintos, caça-palavras e passatempos para aprender brincando.</p>
+        <p class="tip">🖨️ Imprima em folha A4 comum.</p>
+        <a class="btn" href="pdfs/jogos-e-atividades.pdf" download>⬇ Baixar grátis (PDF)</a>
+      </article>
+    </section>
+  </div>
+</div>
+
+<!-- COMPARTILHAR -->
+<section class="light">
+  <div class="wrap">
+    <h3>Gostou? Compartilhe! 💛</h3>
+    <p class="lead">Envie para outros pais, professores e grupos da igreja.</p>
+    <div class="share">
+      <a class="sbtn wa" id="btn-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button class="sbtn ig" id="btn-ig" type="button">📸 Instagram</button>
+      <button class="sbtn cp" id="btn-copy" type="button">🔗 Copiar link</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- NOVIDADES -->
+<section class="news">
+  <div class="wrap">
+    <h3>Quer receber novidades?</h3>
+    <p class="lead">Se quiser, deixe seu e-mail e avisamos quando houver novos materiais. É opcional: os downloads acima já são livres.</p>
+
+    <!-- Troque SEU_ID_AQUI pelo ID do seu formulário no Formspree (formspree.io) -->
+    <form id="news-form" action="https://formspree.io/f/SEU_ID_AQUI" method="POST">
+      <label for="email" style="position:absolute;left:-9999px">Seu e-mail</label>
+      <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+      <button class="btn" type="submit">Quero receber novidades</button>
+    </form>
+    <p class="small" id="news-msg">Sem spam. Você pode sair da lista quando quiser.</p>
+  </div>
+</section>
+
+<footer>
+  Material gratuito para famílias, igrejas e ministérios infantis.
+  <small>© <span id="ano"></span> Bíblia Contada</small>
+</footer>
+
+<script>
+  var url = 'https://www.instagram.com/biblia_contadaofc';
+  var titulo = 'Bíblia Contada – materiais gratuitos para crianças';
+  var texto = 'Olha que material legal e gratuito: histórias bíblicas em quadrinhos para colorir e jogos para crianças! Conheça a Bíblia Contada no Instagram: ';
+  var msg = document.getElementById('msg');
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // WhatsApp: link simples, não precisa de API
+  document.getElementById('btn-wa').href =
+    'https://wa.me/?text=' + encodeURIComponent(texto + url);
+
+  function copiar(depois){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ msg.textContent = depois; })
+        .catch(function(){ msg.textContent = 'Copie o link: https://www.instagram.com/biblia_contadaofc'; });
+    } else {
+      msg.textContent = 'Copie o link: https://www.instagram.com/biblia_contadaofc';
+    }
+  }
+
+  // Instagram não tem link de compartilhamento direto na web.
+  // No celular abrimos o menu de compartilhar do aparelho; no computador copiamos o link.
+  document.getElementById('btn-ig').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: titulo, text: texto, url: url}).catch(function(){});
+    } else {
+      copiar('Link copiado! Cole no Instagram (bio, stories ou direct).');
+    }
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function(){
+    copiar('Link copiado! ✅');
+  });
+
+  // Formulário de novidades (envia sem sair da página)
+  var form = document.getElementById('news-form');
+  var nmsg = document.getElementById('news-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(form.action.indexOf('SEU_ID_AQUI') !== -1){
+      nmsg.textContent = 'Formulário ainda não configurado.';
+      return;
+    }
+    fetch(form.action, {
+      method:'POST',
+      body:new FormData(form),
+      headers:{'Accept':'application/json'}
+    }).then(function(r){
+      if(r.ok){ form.reset(); nmsg.textContent = 'Obrigado! Seu e-mail foi cadastrado. 💛'; }
+      else { nmsg.textContent = 'Não foi possível enviar agora. Tente de novo.'; }
+    }).catch(function(){ nmsg.textContent = 'Sem conexão. Tente de novo.'; });
+  });
+</script>
+</body>
+</html>

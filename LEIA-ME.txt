@@ -1,0 +1,8 @@
+COMO PUBLICAR NO GITHUB PAGES
+1. Crie um repositório público no GitHub (ex.: biblia-contada).
+2. Envie TODOS os arquivos e pastas deste zip (index.html, pdfs, img, .nojekyll) para a raiz do repositório.
+3. Settings > Pages > Source: "Deploy from a branch" > branch main, pasta /(root) > Save.
+4. Em alguns minutos o link aparece nessa mesma tela.
+
+PARA ATIVAR O CAMPO DE E-MAIL (depois)
+No index.html, troque SEU_ID_AQUI pelo ID do seu formulário no formspree.io.
